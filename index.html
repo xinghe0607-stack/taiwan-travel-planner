@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>島嶼漫遊｜台灣特色景點與自由行行程規劃</title>
+  <meta name="description" content="探索台灣北中南東特色景點，用真實照片挑選目的地，一鍵加入行程、估算預算，規劃屬於你的台灣自由行。">
+  <meta name="keywords" content="台灣旅遊,台灣景點,自由行,行程規劃,台北101,九份,日月潭,阿里山,墾丁,太魯閣">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="島嶼漫遊｜台灣特色景點與自由行行程規劃">
+  <meta property="og:description" content="從山海小鎮到城市夜色，挑景點、排行程、估預算，一次完成台灣之旅。">
+  <meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Taipei%20101%20sunset%20skyline%202015.jpg?width=1400">
+  <meta name="theme-color" content="#0b4f4a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230b4f4a'/%3E%3Cpath d='M28 68c12-24 25-36 44-44-4 22-14 39-34 48z' fill='%23ffb454'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="島嶼漫遊首頁"><span class="brand-mark">島</span><span>島嶼漫遊<small>FORMOSA TRIP PLANNER</small></span></a>
+    <nav aria-label="主要導覽">
+      <a href="#places">特色景點</a><a href="#routes">精選路線</a><a href="#planner">行程規劃</a><a href="#tips">旅遊貼士</a>
+    </nav>
+    <a class="header-cta" href="#planner">開始規劃 <span id="headerCount" class="count-badge">0</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero-image" src="https://commons.wikimedia.org/wiki/Special:FilePath/Taipei%20101%20sunset%20skyline%202015.jpg?width=1400" alt="夕陽下的台北101與台北市天際線真實照片">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">TAIWAN · 山海之間的日常奇蹟</p>
+        <h1>把台灣，<br>排進你的下一段假期。</h1>
+        <p class="hero-copy">從台北101的夕陽、九份的燈火，到日月潭的湖光與墾丁的海風。用真實照片挑選景點，立即組成可出發的國內自由行行程。</p>
+        <form class="hero-search" id="heroSearch">
+          <label class="sr-only" for="heroKeyword">搜尋景點或城市</label>
+          <input id="heroKeyword" type="search" placeholder="想去哪裡？試試「九份」「海邊」「台南」">
+          <button type="submit">找景點</button>
+        </form>
+        <div class="hero-actions">
+          <a class="button primary" href="#places">探索 12 個特色景點</a>
+          <a class="button ghost" href="#routes">看精選路線</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>12</dt><dd>精選目的地</dd></div>
+          <div><dt>4</dt><dd>北中南東分區</dd></div>
+          <div><dt>3</dt><dd>一鍵套用路線</dd></div>
+          <div><dt>100%</dt><dd>真實景點照片</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="intro wrap">
+      <div>
+        <p class="eyebrow dark">WHY TAIWAN</p>
+        <h2>一天之內，遇見城市、山林與海岸</h2>
+      </div>
+      <p>台灣的迷人之處，是距離剛剛好：上午在老街吃早餐，下午走進森林步道，傍晚就能坐在海邊看夕陽。這個網站不只介紹景點，更協助你把靈感變成順路、好玩、預算清楚的行程。</p>
+    </section>
+
+    <section id="places" class="section wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow dark">DESTINATIONS</p><h2>挑選你的台灣風景</h2></div>
+        <p>依地區、主題或停留時間篩選；按下「加入行程」，下方規劃器會自動整理天數與預估費用。</p>
+      </div>
+
+      <div class="filters" aria-label="景點篩選">
+        <label>搜尋<input id="keyword" type="search" placeholder="景點、城市或關鍵字"></label>
+        <label>地區<select id="regionFilter"><option value="all">全台灣</option><option>北部</option><option>中部</option><option>南部</option><option>東部</option></select></label>
+        <label>主題<select id="themeFilter"><option value="all">全部主題</option><option>城市</option><option>文化</option><option>自然</option><option>海岸</option><option>美食</option></select></label>
+        <label>排序<select id="sortSelect"><option value="popular">推薦優先</option><option value="hours">停留時間短優先</option><option value="cost">花費低優先</option></select></label>
+      </div>
+      <p id="resultCount" class="result-count" aria-live="polite"></p>
+      <div id="placeGrid" class="place-grid"></div>
+      <div id="emptyState" class="empty" hidden><h3>找不到符合的景點</h3><p>換個關鍵字，或清除地區與主題篩選試試。</p><button class="button secondary" id="resetFilters">清除篩選</button></div>
+    </section>
+
+    <section id="routes" class="routes-section">
+      <div class="wrap">
+        <div class="section-heading light">
+          <div><p class="eyebrow">CURATED ROUTES</p><h2>不知道從哪開始？先套用一條路線</h2></div>
+          <p>三條為國內自由行設計的經典玩法，套用後仍可自由增刪、調整日期與順序。</p>
+        </div>
+        <div class="route-grid">
+          <article class="route-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/A-mei%20Tea%20House.jpg?width=1400" alt="九份阿妹茶樓與紅燈籠真實照片">
+            <div><span>2 天 1 夜 · 北部</span><h3>山城與城市夜色</h3><p>台北101 → 野柳 → 蘭陽博物館 → 九份。適合週末小旅行與第一次深度玩北部。</p><button class="button primary route-load" data-route="north">套用這條路線</button></div>
+          </article>
+          <article class="route-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wenwu%20Temple%2C%20Sun%20%26%20Moon%20Lake%2C%20Taiwan%20-%20%E6%96%87%E6%AD%A6%E5%BB%9F%2C%20%E6%97%A5%E6%9C%88%E6%BD%AD%2C%20%E5%8F%B0%E6%B9%BE%20%2811353543594%29.jpg?width=1400" alt="日月潭文武廟與湖景真實照片">
+            <div><span>3 天 2 夜 · 中南部</span><h3>湖光、森林與古都</h3><p>日月潭 → 鹿港老街 → 阿里山 → 安平古堡。把自然、老街與歷史一次收藏。</p><button class="button primary route-load" data-route="centralSouth">套用這條路線</button></div>
+          </article>
+          <article class="route-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sansiantai%20Bridge%2001.jpg?width=1400" alt="台東三仙台八拱橋與海岸真實照片">
+            <div><span>5 天 4 夜 · 環島精選</span><h3>台灣山海大環線</h3><p>台北、九份、日月潭、阿里山、安平、蓮池潭、墾丁、三仙台與太魯閣的夢想清單。</p><button class="button primary route-load" data-route="island">套用這條路線</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="planner" class="section wrap planner-section">
+      <div class="section-heading">
+        <div><p class="eyebrow dark">TRIP PLANNER</p><h2>我的台灣行程</h2></div>
+        <p>設定天數、人數與旅行風格，再把景點分配到每一天。行程會保存在這台裝置的瀏覽器中。</p>
+      </div>
+
+      <div class="planner-layout">
+        <aside class="planner-controls card">
+          <label>行程名稱<input id="tripName" value="我的台灣小旅行" maxlength="40"></label>
+          <div class="two-cols">
+            <label>天數<select id="tripDays"><option value="1">1 天</option><option value="2" selected>2 天</option><option value="3">3 天</option><option value="4">4 天</option><option value="5">5 天</option><option value="7">7 天</option></select></label>
+            <label>人數<select id="travelers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+          </div>
+          <label>旅行風格<select id="budgetLevel"><option value="1800">輕省背包客</option><option value="3200" selected>舒適自由行</option><option value="5500">質感慢旅行</option></select></label>
+          <div class="summary-box">
+            <div><span>已選景點</span><strong id="summaryPlaces">0 個</strong></div>
+            <div><span>景點停留</span><strong id="summaryHours">0 小時</strong></div>
+            <div><span>每人預估</span><strong id="summaryPerPerson">NT$0</strong></div>
+            <div class="total"><span>全團預估</span><strong id="summaryTotal">NT$0</strong></div>
+          </div>
+          <p class="fine-print">預估包含住宿、餐食、島內交通與景點花費，實際金額會依季節、交通方式與訂房時間而異。</p>
+          <div class="planner-actions">
+            <button class="button primary" id="copyTrip">複製行程</button>
+            <button class="button secondary" id="printTrip">列印 / 存 PDF</button>
+            <button class="button text-button" id="clearTrip">清空行程</button>
+          </div>
+          <p id="plannerMessage" class="message" aria-live="polite"></p>
+        </aside>
+
+        <div class="itinerary card">
+          <div class="itinerary-head"><div><span>YOUR ITINERARY</span><h3 id="itineraryTitle">我的台灣小旅行</h3></div><span id="itineraryMeta">2 天 · 2 人</span></div>
+          <div id="itineraryList"></div>
+          <div id="itineraryEmpty" class="itinerary-empty">
+            <div class="empty-icon">✦</div><h3>行程還是空白的</h3><p>從上方景點按下「加入行程」，或套用一條精選路線，馬上開始規劃。</p><a class="button primary" href="#places">去挑景點</a>
+          </div>
+          <div id="travelAdvice" class="travel-advice" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tips" class="section wrap">
+      <div class="section-heading"><div><p class="eyebrow dark">TRAVEL TIPS</p><h2>讓旅程更順的四個提醒</h2></div></div>
+      <div class="tips-grid">
+        <article><span>01</span><h3>同區景點排在一起</h3><p>台灣不大，但山路與跨縣市移動仍會吃掉時間。每天鎖定一個主要區域，玩得更從容。</p></article>
+        <article><span>02</span><h3>熱門景點提早出發</h3><p>九份、日月潭與阿里山在假日人潮明顯，清晨或平日前往，照片與體驗都更好。</p></article>
+        <article><span>03</span><h3>山區先查路況天氣</h3><p>阿里山、太魯閣等山區受天候影響較大，出發前請確認官方公告、步道與道路開放狀態。</p></article>
+        <article><span>04</span><h3>留一點空白給美食</h3><p>夜市、老街與在地早餐是台灣旅行的重要風景。不要把每小時排滿，驚喜常在轉角。</p></article>
+      </div>
+    </section>
+
+    <section class="cta wrap">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nanwan%20%28South%20Bay%29.jpg?width=1400" alt="墾丁南灣沙灘與海景真實照片">
+      <div><p class="eyebrow">READY TO GO?</p><h2>下一張台灣風景，<br>等你親自走進去。</h2><p>現在就挑三個最想去的地方，組出你的第一版行程。</p><a class="button light" href="#places">開始挑景點</a></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><a class="brand footer-brand" href="#top"><span class="brand-mark">島</span><span>島嶼漫遊<small>FORMOSA TRIP PLANNER</small></span></a><p>用真實照片與實用工具，推廣台灣特色景點與國內自由行。</p></div>
+      <div><h3>快速前往</h3><a href="#places">特色景點</a><a href="#routes">精選路線</a><a href="#planner">行程規劃</a></div>
+      <div><h3>照片與資料</h3><p>景點照片為真實攝影作品，來源與授權詳列於 <a href="image-credits.json">image-credits.json</a>。開放時間、票價與路況請以各景點官方公告為準。</p></div>
+    </div>
+    <div class="wrap copyright">© <span id="year"></span> 島嶼漫遊 · Made for exploring Taiwan.</div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
