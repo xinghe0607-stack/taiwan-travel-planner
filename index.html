@@ -37,13 +37,13 @@
           <button type="submit">找景點</button>
         </form>
         <div class="hero-actions">
-          <a class="button primary" href="#places">探索 12 個特色景點</a>
+          <a class="button primary" id="heroExploreButton" href="#places">探索 12 個特色景點</a>
           <a class="button ghost" href="#routes">看精選路線</a>
         </div>
         <dl class="hero-stats">
-          <div><dt>12</dt><dd>精選目的地</dd></div>
+          <div><dt id="heroPlaceCount">12</dt><dd>精選目的地</dd></div>
           <div><dt>4</dt><dd>北中南東分區</dd></div>
-          <div><dt>3</dt><dd>一鍵套用路線</dd></div>
+          <div><dt id="heroRouteCount">3</dt><dd>一鍵套用路線</dd></div>
           <div><dt>100%</dt><dd>真實景點照片</dd></div>
         </dl>
       </div>
@@ -80,20 +80,7 @@
           <div><p class="eyebrow">CURATED ROUTES</p><h2>不知道從哪開始？先套用一條路線</h2></div>
           <p>三條為國內自由行設計的經典玩法，套用後仍可自由增刪、調整日期與順序。</p>
         </div>
-        <div class="route-grid">
-          <article class="route-card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/A-mei%20Tea%20House.jpg?width=1400" alt="九份阿妹茶樓與紅燈籠真實照片">
-            <div><span>2 天 1 夜 · 北部</span><h3>山城與城市夜色</h3><p>台北101 → 野柳 → 蘭陽博物館 → 九份。適合週末小旅行與第一次深度玩北部。</p><button class="button primary route-load" data-route="north">套用這條路線</button></div>
-          </article>
-          <article class="route-card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wenwu%20Temple%2C%20Sun%20%26%20Moon%20Lake%2C%20Taiwan%20-%20%E6%96%87%E6%AD%A6%E5%BB%9F%2C%20%E6%97%A5%E6%9C%88%E6%BD%AD%2C%20%E5%8F%B0%E6%B9%BE%20%2811353543594%29.jpg?width=1400" alt="日月潭文武廟與湖景真實照片">
-            <div><span>3 天 2 夜 · 中南部</span><h3>湖光、森林與古都</h3><p>日月潭 → 鹿港老街 → 阿里山 → 安平古堡。把自然、老街與歷史一次收藏。</p><button class="button primary route-load" data-route="centralSouth">套用這條路線</button></div>
-          </article>
-          <article class="route-card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sansiantai%20Bridge%2001.jpg?width=1400" alt="台東三仙台八拱橋與海岸真實照片">
-            <div><span>5 天 4 夜 · 環島精選</span><h3>台灣山海大環線</h3><p>台北、九份、日月潭、阿里山、安平、蓮池潭、墾丁、三仙台與太魯閣的夢想清單。</p><button class="button primary route-load" data-route="island">套用這條路線</button></div>
-          </article>
-        </div>
+        <div class="route-grid" id="routeGrid" aria-live="polite"></div>
       </div>
     </section>
 
@@ -156,13 +143,14 @@
   <footer>
     <div class="wrap footer-grid">
       <div><a class="brand footer-brand" href="#top"><span class="brand-mark">島</span><span>島嶼漫遊<small>FORMOSA TRIP PLANNER</small></span></a><p>用真實照片與實用工具，推廣台灣特色景點與國內自由行。</p></div>
-      <div><h3>快速前往</h3><a href="#places">特色景點</a><a href="#routes">精選路線</a><a href="#planner">行程規劃</a></div>
+      <div><h3>快速前往</h3><a href="#places">特色景點</a><a href="#routes">精選路線</a><a href="#planner">行程規劃</a><a href="admin.html">後台管理</a></div>
       <div><h3>照片與資料</h3><p>景點照片為真實攝影作品，來源與授權詳列於 <a href="image-credits.json">image-credits.json</a>。開放時間、票價與路況請以各景點官方公告為準。</p></div>
     </div>
     <div class="wrap copyright">© <span id="year"></span> 島嶼漫遊 · Made for exploring Taiwan.</div>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="supabase-config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

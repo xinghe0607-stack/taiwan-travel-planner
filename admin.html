@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>島嶼漫遊後台管理</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230b4f4a'/%3E%3Cpath d='M28 68c12-24 25-36 44-44-4 22-14 39-34 48z' fill='%23ffb454'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <a class="brand" href="index.html"><span class="brand-mark">島</span><span>島嶼漫遊<small>ADMIN CONSOLE</small></span></a>
+    <div class="header-actions">
+      <a class="button secondary" href="index.html" target="_blank" rel="noopener">開啟前台</a>
+      <button class="button secondary" id="logoutButton" hidden>登出</button>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <section class="hero-panel">
+      <div>
+        <p class="eyebrow">SUPABASE BACKEND</p>
+        <h1>景點與路線後台管理</h1>
+        <p>登入後可管理已發布與草稿內容。前台只會讀取已發布的景點與路線，寫入權限由 Supabase Auth 與 RLS 共同保護。</p>
+      </div>
+      <div class="connection-card">
+        <span>連線狀態</span>
+        <strong id="connectionStatus">檢查設定中…</strong>
+        <small id="connectionHint">正在讀取 supabase-config.js</small>
+      </div>
+    </section>
+
+    <section class="panel setup-panel" id="setupPanel" hidden>
+      <h2>還差 Supabase 專案設定</h2>
+      <p>後台程式與資料庫 SQL 已準備好。完成下列設定後，把 Project URL 與 publishable key 填入 <code>supabase-config.js</code>，即可登入管理。</p>
+      <ol>
+        <li>在 Supabase 建立專案。</li>
+        <li>到 SQL Editor 執行 <code>supabase/setup.sql</code>。</li>
+        <li>到 Authentication → Users 建立管理員帳號。</li>
+        <li>執行 setup.sql 最後的管理員授權 SQL，並把 email 換成管理員 email。</li>
+        <li>關閉 Authentication 的公開註冊，保留既有管理員登入。</li>
+      </ol>
+    </section>
+
+    <section class="panel login-panel" id="loginPanel" hidden>
+      <div>
+        <p class="eyebrow dark">ADMIN LOGIN</p>
+        <h2>管理員登入</h2>
+        <p>請使用已加入 <code>admin_users</code> 的 Supabase Auth 帳號。後台不提供公開註冊。</p>
+      </div>
+      <form id="loginForm" class="login-form">
+        <label>Email<input id="loginEmail" type="email" autocomplete="username" required placeholder="admin@example.com"></label>
+        <label>密碼<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="輸入管理員密碼"></label>
+        <button class="button primary" id="loginButton" type="submit">登入後台</button>
+        <p class="form-message" id="loginMessage" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="stats-grid" aria-label="後台統計">
+        <article><span>全部景點</span><strong id="statPlaces">0</strong></article>
+        <article><span>已發布景點</span><strong id="statPublishedPlaces">0</strong></article>
+        <article><span>全部路線</span><strong id="statRoutes">0</strong></article>
+        <article><span>已發布路線</span><strong id="statPublishedRoutes">0</strong></article>
+      </div>
+
+      <div class="toolbar panel">
+        <div class="tabs" role="tablist" aria-label="管理分類">
+          <button class="tab active" id="placesTab" type="button" role="tab" aria-selected="true">景點管理</button>
+          <button class="tab" id="routesTab" type="button" role="tab" aria-selected="false">路線管理</button>
+        </div>
+        <div class="toolbar-actions">
+          <button class="button secondary" id="refreshButton" type="button">重新整理</button>
+          <button class="button secondary" id="exportButton" type="button">匯出備份</button>
+          <label class="button secondary file-button">匯入備份<input id="importInput" type="file" accept="application/json,.json"></label>
+        </div>
+      </div>
+
+      <section class="panel" id="placesPanel">
+        <div class="panel-heading">
+          <div><p class="eyebrow dark">PLACES</p><h2>景點</h2></div>
+          <button class="button primary" id="newPlaceButton" type="button">＋ 新增景點</button>
+        </div>
+        <div class="filters">
+          <label>搜尋<input id="placeSearch" type="search" placeholder="名稱、城市、標籤"></label>
+          <label>地區<select id="placeRegionFilter"><option value="all">全部地區</option><option>北部</option><option>中部</option><option>南部</option><option>東部</option></select></label>
+          <label>狀態<select id="placeStatusFilter"><option value="all">全部狀態</option><option value="published">已發布</option><option value="draft">草稿</option></select></label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>景點</th><th>地區</th><th>推薦</th><th>停留 / 花費</th><th>狀態</th><th>排序</th><th>操作</th></tr></thead>
+            <tbody id="placesTableBody"></tbody>
+          </table>
+        </div>
+        <p class="empty-message" id="placesEmpty" hidden>找不到符合條件的景點。</p>
+      </section>
+
+      <section class="panel" id="routesPanel" hidden>
+        <div class="panel-heading">
+          <div><p class="eyebrow dark">ROUTES</p><h2>精選路線</h2></div>
+          <button class="button primary" id="newRouteButton" type="button">＋ 新增路線</button>
+        </div>
+        <div class="route-list" id="routesList"></div>
+        <p class="empty-message" id="routesEmpty" hidden>目前沒有路線。</p>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="placeDialog" class="editor-dialog">
+    <form id="placeForm" method="dialog">
+      <div class="dialog-heading">
+        <div><p class="eyebrow dark">PLACE EDITOR</p><h2 id="placeDialogTitle">編輯景點</h2></div>
+        <button class="icon-button" type="button" data-close-dialog="placeDialog" aria-label="關閉">×</button>
+      </div>
+      <div class="form-grid">
+        <label>景點 ID<input id="placeId" required pattern="[a-z0-9][a-z0-9_-]*" placeholder="例如：tainan-old-street"><small>只能使用小寫英文、數字、底線與連字號；建立後不建議修改。</small></label>
+        <label>名稱<input id="placeName" required placeholder="景點名稱"></label>
+        <label>城市 / 行政區<input id="placeCity" required placeholder="例如：台南市中西區"></label>
+        <label>地區<select id="placeRegion" required><option>北部</option><option>中部</option><option>南部</option><option>東部</option></select></label>
+        <label class="wide">主題（用逗號分隔）<input id="placeThemes" placeholder="文化, 美食"></label>
+        <label class="wide">真實照片 URL<input id="placeImage" type="url" required placeholder="https://…"></label>
+        <div class="image-preview wide"><img id="placeImagePreview" alt="景點照片預覽"><span id="placeImagePreviewEmpty">輸入照片 URL 後會在這裡預覽</span></div>
+        <label class="wide">照片替代文字<input id="placeImageAlt" placeholder="描述照片內容"></label>
+        <label>建議停留（小時）<input id="placeHours" type="number" min="0.5" max="24" step="0.5" required></label>
+        <label>景點花費（NT$）<input id="placeCost" type="number" min="0" step="10" required></label>
+        <label>推薦分數（0–100）<input id="placeScore" type="number" min="0" max="100" step="1" required></label>
+        <label>排序<input id="placeSortOrder" type="number" step="10" required></label>
+        <label>最佳時段<input id="placeBestTime" placeholder="例如：傍晚至夜間"></label>
+        <label>交通方式<input id="placeTransport" placeholder="例如：捷運站步行 5 分鐘"></label>
+        <label class="wide">標籤（用逗號分隔）<input id="placeTags" placeholder="老街, 小吃, 夜景"></label>
+        <label class="wide">介紹<textarea id="placeDescription" rows="4" placeholder="用一到兩句話介紹景點特色"></textarea></label>
+        <label class="checkbox-label wide"><input id="placePublished" type="checkbox"> 發布到前台</label>
+      </div>
+      <p class="form-message" id="placeFormMessage" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button class="button secondary" type="button" data-close-dialog="placeDialog">取消</button>
+        <button class="button primary" id="savePlaceButton" type="submit">儲存景點</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="routeDialog" class="editor-dialog">
+    <form id="routeForm" method="dialog">
+      <div class="dialog-heading">
+        <div><p class="eyebrow dark">ROUTE EDITOR</p><h2 id="routeDialogTitle">編輯路線</h2></div>
+        <button class="icon-button" type="button" data-close-dialog="routeDialog" aria-label="關閉">×</button>
+      </div>
+      <div class="form-grid">
+        <label>路線 ID<input id="routeId" required pattern="[a-zA-Z0-9][a-zA-Z0-9_-]*" placeholder="例如：tainan-weekend"></label>
+        <label>路線名稱<input id="routeName" required placeholder="例如：台南週末慢旅行"></label>
+        <label>顯示標籤<input id="routeLabel" placeholder="例如：2 天 1 夜 · 南部"></label>
+        <label>天數<input id="routeDays" type="number" min="1" max="30" step="1" required></label>
+        <label class="wide">封面照片 URL<input id="routeCoverImage" type="url" placeholder="https://…（可留空，使用第一個景點照片）"></label>
+        <label class="wide">封面替代文字<input id="routeCoverAlt" placeholder="描述封面照片"></label>
+        <label class="wide">路線介紹<textarea id="routeDescription" rows="3" placeholder="說明這條路線適合誰、會經過哪些地方"></textarea></label>
+        <label>排序<input id="routeSortOrder" type="number" step="10" required></label>
+        <label class="checkbox-label"><input id="routePublished" type="checkbox"> 發布到前台</label>
+      </div>
+
+      <div class="route-items-heading">
+        <div><h3>路線景點</h3><p>同一景點在一條路線中只能出現一次；可設定天數與順序。</p></div>
+        <button class="button secondary" id="addRouteItemButton" type="button">＋ 加入景點</button>
+      </div>
+      <div class="route-items" id="routeItemsEditor"></div>
+      <p class="form-message" id="routeFormMessage" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button class="button secondary" type="button" data-close-dialog="routeDialog">取消</button>
+        <button class="button primary" id="saveRouteButton" type="submit">儲存路線</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="supabase-config.js"></script>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
